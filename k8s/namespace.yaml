@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+    name: univarse
+    labels:
+        name: univarse
+        environment: production
