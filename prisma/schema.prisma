@@ -13,8 +13,9 @@ datasource db {
 model User {
   id         String    @id @default(uuid())
   userName   String    @unique
-  email      String    @unique
+  email      String?   @unique
   password   String
+  matricNumber String? @unique @map("matric_number")
   firstName  String?   @map("first_name")
   lastName   String?   @map("last_name")
   isVerified Boolean   @default(false) @map("is_verified")
@@ -65,8 +66,6 @@ enum PostStatus {
 }
 
 enum Role {
-  USER
-  ADMIN
   SUPER_ADMIN
   UNIVERSITY_ADMIN
   DEAN
