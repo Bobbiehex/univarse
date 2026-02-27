@@ -6,16 +6,16 @@ RUN apk add --no-cache python3 make g++
 WORKDIR /app
 
 # Copy dependency files
-COPY package.json npm.lock ./
+COPY package.json package-lock.json ./
 
 # Install dependencies with cache mount for faster rebuilds
 RUN --mount=type=cache,target=/root/.npm \
     --mount=type=cache,target=/app/.npm/cache \
-    npm install --frozen-lockfile --prefer-offline
+    npm ci --prefer-offline
 
 # Copy prisma schema and generate client
 COPY prisma ./prisma/
-RUN npm generate
+RUN npm run generate
 
 # Copy source code (this layer changes most frequently)
 COPY . .
@@ -24,4 +24,4 @@ COPY . .
 EXPOSE 3001
 
 # Start development server with hot reload
-CMD ["npm", "dev"]
+CMD ["npm", "run", "dev"]
